@@ -1,6 +1,6 @@
 # Collaborative Text Editing System
 
-Một ứng dụng cho phép nhiều người cùng chỉnh sửa một văn bản trong thời gian thực — xây dựng bằng Python thuần, không phụ thuộc thư viện bên ngoài.
+Một ứng dụng cho phép nhiều người cùng chỉnh sửa một văn bản trong thời gian thực không phụ thuộc thư viện bên ngoài.
 
 > Bài tập lớn môn **Các Hệ thống Phân tán**
 ```
