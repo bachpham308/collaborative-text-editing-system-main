@@ -80,4 +80,3 @@ collaborative-text-editing-system/
 ├── 📄 shared.txt     # Nội dung văn bản cộng tác
 └── 📄 README.md      # Tài liệu hướng dẫn này
 👨‍💻 Tác giả
-Nguyễn Duy Khương, Hồ Viết Sơn Tùng, Phạm Công Trường --- Dự án phục vụ mục đích học tập và nghiên cứu môn Các Hệ thống Phân tán.
