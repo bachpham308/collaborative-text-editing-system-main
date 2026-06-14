@@ -1,83 +1,142 @@
-# 📝 Hệ Thống Soạn Thảo Văn Bản Cộng Tác (Real-time Collaborative Editor)
+# Collaborative Text Editing System
 
-![Python](https://img.shields.io/badge/Language-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![System](https://img.shields.io/badge/System-Distributed-ff69b4?style=for-the-badge)
-![Network](https://img.shields.io/badge/Protocol-TCP%2FSocket-orange?style=for-the-badge)
+Một ứng dụng cho phép nhiều người cùng chỉnh sửa một văn bản trong thời gian thực — xây dựng bằng Python thuần, không phụ thuộc thư viện bên ngoài.
 
-> **Bài tập lớn môn: Các Hệ thống Phân tán (Distributed Systems)** > Ứng dụng cho phép nhiều người dùng kết nối và cùng chỉnh sửa một văn bản trong thời gian thực.
-
----
-
-## 📖 Giới thiệu (Overview)
-
-Dự án này xây dựng một hệ thống mô phỏng tính năng cộng tác thời gian thực (tương tự như Google Docs đơn giản). Hệ thống giải quyết các bài toán cơ bản của lập trình phân tán bao gồm: truyền thông qua mạng, đồng bộ dữ liệu và xử lý đa luồng.
-
-### 🚀 Tính năng chính
-* **Real-time Synchronization:** Khi một người dùng gõ phím, nội dung được cập nhật ngay lập tức trên màn hình của người khác.
-* **Multi-Client Support:** Hỗ trợ nhiều người dùng (Clients) kết nối đồng thời vào một máy chủ (Server).
-* **GUI Friendly:** Giao diện đồ họa trực quan, dễ sử dụng (xây dựng bằng Tkinter).
+> Bài tập lớn môn **Các Hệ thống Phân tán**
+```
 
 ---
 
-## ⚙️ Kiến trúc Hệ thống (Architecture)
+## Ý tưởng
 
-Hệ thống hoạt động dựa trên mô hình **Client-Server** kết hợp với cơ chế **Broadcasting**.
-
-| Thành phần | Công nghệ / Kỹ thuật | Mô tả |
-| :--- | :--- | :--- |
-| **Giao thức** | TCP Socket | Đảm bảo tính tin cậy và thứ tự của dữ liệu truyền tải. |
-| **Server** | Python Multithreading | Tạo luồng riêng biệt cho mỗi kết nối Client để xử lý song song. |
-| **Consistency** | Last-Writer-Wins | Giải quyết xung đột dữ liệu bằng cách ưu tiên cập nhật mới nhất. |
-| **Client** | Tkinter & Threading | Xử lý giao diện và luồng nhận dữ liệu ngầm (Background Listener). |
+Hệ thống mô phỏng cách hoạt động cơ bản của Google Docs: nhiều người mở cùng một tài liệu, ai gõ gì thì người khác thấy ngay. Toàn bộ giao tiếp đi qua TCP Socket, dữ liệu được lưu trữ bằng SQLite, giao diện dựng bằng Tkinter.
 
 ---
 
-## 🛠️ Cài đặt & Hướng dẫn chạy
+## Cách chạy
 
-### 1. Yêu cầu (Prerequisites)
-* [Python 3.x](https://www.python.org/downloads/)
-* Git
-
-### 2. Tải mã nguồn
-Mở Terminal (hoặc CMD/PowerShell) và chạy lệnh:
+**Yêu cầu duy nhất:** Python 3.x (đã có sẵn `tkinter` và `sqlite3`).
 
 ```bash
-git clone https://github.com/NguyenDuyKhuongKCNTT/collaborative-text-editing-system.git
-cd collaborative-text-editing-system
-3. Khởi chạy hệ thống
-Bước 1: Chạy Server (Máy chủ) Server phải được bật trước để lắng nghe kết nối.
+# Clone project
+git clone https://github.com/bachpham308/collaborative-text-editing-system-main.git
+cd collaborative-text-editing-system-main
+```
 
-Bash
+**Bật server trước:**
 
+```bash
 python server.py
-✅ Màn hình sẽ báo: [*] Server đang chạy tại 127.0.0.1:65432
+```
 
-Bước 2: Chạy Client (Người dùng) Mở một cửa sổ Terminal mới (giữ nguyên cửa sổ Server) và chạy:
+```
+[*] Đã tải document từ DB (0 ký tự)
+[*] Server V4.0 chạy tại 127.0.0.1:65432
+```
 
-Bash
+**Mở client — mỗi người dùng 1 terminal riêng:**
 
+```bash
+# Terminal 2
 python client.py
-Bước 3: Giả lập người dùng thứ 2 Mở thêm một cửa sổ Terminal khác và chạy lại lệnh client:
 
-Bash
-
+# Terminal 3 (giả lập người thứ 2)
 python client.py
-🧪 Kịch bản kiểm thử (Demo)
-Để kiểm tra tính năng đồng bộ:
+```
 
-Mở 2 cửa sổ Client và đặt chúng cạnh nhau.
+Lần đầu nhấn **Đăng ký** để tạo tài khoản, các lần sau nhấn **Đăng nhập**.
 
-Tại cửa sổ Client A: Gõ dòng chữ Hello Distributed System.
+> Trên Linux nếu thiếu Tkinter: `sudo apt-get install python3-tk`
 
-Quan sát Client B: Bạn sẽ thấy dòng chữ xuất hiện gần như tức thời.
+---
 
-Thử xóa hoặc sửa nội dung từ bất kỳ phía nào, bên còn lại sẽ được đồng bộ.
+## Cách hoạt động
 
-📂 Cấu trúc thư mục
-collaborative-text-editing-system/
-├── 📄 server.py      # Mã nguồn Server (Socket, Multithreading, Broadcast)
-├── 📄 client.py      # Mã nguồn Client (GUI, Event Handling)
-├── 📄 shared.txt     # Nội dung văn bản cộng tác
-└── 📄 README.md      # Tài liệu hướng dẫn này
-👨‍💻 Tác giả
-Nguyễn Duy Khương, Hồ Viết Sơn Tùng, Phạm Công Trường --- Dự án phục vụ mục đích học tập và nghiên cứu môn Các Hệ thống Phân tán.
+```
+┌──────────┐     TCP/JSON      ┌──────────┐     TCP/JSON      ┌──────────┐
+│ Client A │ ───────────────▶  │  Server  │  ◀─────────────── │ Client B │
+│ (Tkinter)│ ◀───────────────  │ (Socket) │  ───────────────▶ │ (Tkinter)│
+└──────────┘                   └────┬─────┘                   └──────────┘
+                                    │
+                               ┌────▼─────┐
+                               │  SQLite  │
+                               │   (.db)  │
+                               └──────────┘
+```
+
+**Luồng chính:**
+
+1. Client kết nối tới server qua TCP, xác thực bằng username/password (mật khẩu hash SHA-256).
+2. Server gửi toàn bộ nội dung document hiện tại cho client mới.
+3. Khi một client gõ phím → gửi toàn bộ text lên server → server broadcast cho tất cả client còn lại.
+4. Chiến lược đồng bộ: **Last-Writer-Wins** — bản cập nhật mới nhất luôn ghi đè bản cũ.
+
+**Xử lý đồng thời:**
+
+- Server tạo 1 thread riêng cho mỗi client (thread-per-connection).
+- Các tài nguyên dùng chung được bảo vệ bằng `threading.Lock()`.
+- Client chạy 1 thread nền để nhận dữ liệu, tách biệt khỏi thread GUI.
+
+---
+
+## Tính năng
+
+| Chức năng | Mô tả |
+|---|---|
+| Đồng bộ real-time | Gõ phím ở client này, client kia thấy ngay |
+| Đăng ký / Đăng nhập | Tài khoản lưu trong SQLite, mật khẩu được hash |
+| Lưu phiên bản | Snapshot nội dung tại thời điểm bất kỳ, xem lại sau |
+| Lịch sử chỉnh sửa | Ghi nhận ai sửa, lúc nào, bao nhiêu ký tự |
+| Danh sách online | Hiển thị realtime ai đang kết nối |
+
+---
+
+## Cấu trúc file
+
+```
+├── server.py        Server TCP — nhận kết nối, broadcast, điều phối
+├── client.py        Client GUI — đăng nhập, soạn thảo, nhận cập nhật
+├── db_manager.py    Tầng database — CRUD cho users, document, versions
+└── collaborative.db SQLite database (tự sinh khi chạy lần đầu)
+```
+
+---
+
+## Kỹ thuật sử dụng
+
+| Kỹ thuật | Áp dụng ở đâu |
+|---|---|
+| TCP Socket | Giao tiếp client ↔ server |
+| JSON + newline delimiter | Giao thức truyền tin (framing) |
+| Thread-per-client | Xử lý nhiều kết nối song song |
+| Mutex Lock | Bảo vệ shared state |
+| SHA-256 | Hash mật khẩu |
+| Time-based throttle | Giới hạn tần suất ghi lịch sử (3s/user) |
+| Last-Writer-Wins | Giải quyết xung đột khi nhiều người gõ cùng lúc |
+
+---
+
+## Chạy trên mạng LAN
+
+Mặc định server chỉ lắng nghe `127.0.0.1` (localhost). Để nhiều máy cùng kết nối:
+
+1. Trong `server.py` — đổi `HOST = '127.0.0.1'` thành `HOST = '0.0.0.0'`
+2. Trong `client.py` — đổi `HOST = '127.0.0.1'` thành IP máy chạy server (ví dụ `192.168.1.100`)
+3. Mở port `65432` trên firewall máy server
+
+---
+
+## Lỗi thường gặp
+
+| Lỗi | Nguyên nhân | Cách sửa |
+|---|---|---|
+| `ConnectionRefusedError` | Server chưa bật | Chạy `python server.py` trước |
+| `No module named 'tkinter'` | Thiếu Tkinter (Linux) | `sudo apt-get install python3-tk` |
+| `Address already in use` | Port đang bị chiếm | Tắt server cũ hoặc đổi PORT |
+| Muốn reset dữ liệu | — | Xóa file `collaborative.db` |
+
+---
+
+## License
+
+Project phục vụ mục đích học tập và nghiên cứu.
